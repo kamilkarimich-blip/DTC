@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости ДТЦ | Детский творческий центр</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4e54c8;
+            --primary-light: #8f94fb;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text: #1a1a1a;
+            --text-light: #65676b;
+            --border: #e0e0e0;
+            --hover: #f5f5f5;
+            --success: #45c545;
+            --error: #ff6b6b;
+            --teacher-color: #e91e63;
+            --admin-color: #ff9800;
+            --user-color: #2196f3;
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        @media (min-width: 576px) {
+            .container {
+                max-width: 540px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            padding: 12px 0;
+            gap: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0;
+            }
+        }
+        
+        .logo-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        .user-menu {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+        
+        @media (min-width: 768px) {
+            .user-menu {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                width: auto;
+                gap: 15px;
+            }
+        }
+        
+        .user-menu.active {
+            display: flex;
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        @media (min-width: 768px) {
+            .user-info {
+                align-items: flex-start;
+                margin-right: 15px;
+            }
+        }
+        
+        .user-name {
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 500;
+        }
+        
+        .user-email {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .user-role {
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+        }
+        
+        .user-role.teacher {
+            background-color: var(--teacher-color);
+        }
+        
+        .user-role.admin {
+            background-color: var(--admin-color);
+        }
+        
+        .user-role.user {
+            background-color: var(--user-color);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+        
+        @media (min-width: 480px) {
+            .auth-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .auth-buttons {
+                flex-direction: row;
+                width: auto;
+                justify-content: flex-start;
+            }
+        }
+        
+        .auth-btn {
+            padding: 10px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            flex: 1;
+            border: none;
+        }
+        
+        @media (min-width: 480px) {
+            .auth-btn {
+                flex: none;
+            }
+        }
+        
+        .login-btn {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .register-btn {
+            background-color: var(--primary);
+            border: 1px solid var(--primary);
+            color: white;
+        }
+        
+        .logout-btn {
+            background-color: var(--error);
+            border: 1px solid var(--error);
+            color: white;
+        }
+        
+        .download-logs-btn {
+            background-color: var(--success);
+            border: 1px solid var(--success);
+            color: white;
+        }
+        
+        .add-teacher-btn {
+            background-color: var(--teacher-color);
+            border: 1px solid var(--teacher-color);
+            color: white;
+        }
+        
+        .auth-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .telegram-link {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 14px;
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        @media (min-width: 768px) {
+            .telegram-link {
+                margin-top: 0;
+                margin-left: 15px;
+                width: auto;
+            }
+        }
+        
+        .telegram-link i {
+            margin-right: 6px;
+        }
+        
+        .telegram-link:hover {
+            background-color: var(--primary-light);
+        }
+        
+        /* Auth Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-weight: 600;
+            font-size: 20px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .auth-form input:focus {
+            border-color: var(--primary);
+        }
+        
+        .auth-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+        
+        .auth-submit:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .auth-switch a {
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+        
+        /* News Feed */
+        .news-feed {
+            padding: 20px 0;
+        }
+        
+        .post {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px 16px 0;
+        }
+        
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        @media (min-width: 768px) {
+            .post-avatar {
+                width: 45px;
+                height: 45px;
+            }
+        }
+        
+        .post-avatar.teacher {
+            background-color: var(--teacher-color);
+        }
+        
+        .post-avatar.admin {
+            background-color: var(--admin-color);
+        }
+        
+        .post-avatar.user {
+            background-color: var(--user-color);
+        }
+        
+        .post-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .post-author {
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .post-role {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 8px;
+            color: white;
+            white-space: nowrap;
+        }
+        
+        .post-role.teacher {
+            background-color: var(--teacher-color);
+        }
+        
+        .post-role.admin {
+            background-color: var(--admin-color);
+        }
+        
+        .post-role.center {
+            background-color: var(--primary);
+        }
+        
+        .post-role.user {
+            background-color: var(--user-color);
+        }
+        
+        .post-date {
+            color: var(--text-light);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+        
+        .post-content {
+            padding: 12px 16px;
+        }
+        
+        .post-text {
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        
+        .post-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            max-height: 300px;
+            object-fit: cover;
+        }
+        
+        @media (min-width: 768px) {
+            .post-image {
+                max-height: 400px;
+            }
+        }
+        
+        .post-link {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            text-decoration: none;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .post-link-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .post-link-info {
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .post-link-title {
+            font-weight: 600;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .post-link-url {
+            font-size: 12px;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .post-stats {
+            display: flex;
+            padding: 8px 16px;
+            color: var(--text-light);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        
+        .post-stats span {
+            margin-right: 15px;
+            margin-bottom: 5px;
+        }
+        
+        .post-actions {
+            display: flex;
+            padding: 4px 16px;
+            flex-wrap: wrap;
+        }
+        
+        .post-action {
+            flex: 1;
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 500;
+            margin: 2px;
+        }
+        
+        @media (min-width: 480px) {
+            .post-action {
+                min-width: 0;
+                margin: 0;
+            }
+        }
+        
+        .post-action:hover {
+            background-color: var(--hover);
+        }
+        
+        .post-action i {
+            margin-right: 6px;
+        }
+        
+        .post-action.liked {
+            color: #f91880;
+        }
+        
+        /* Comments */
+        .comments-section {
+            padding: 0 16px 16px;
+            display: none;
+        }
+        
+        .comments-section.active {
+            display: block;
+        }
+        
+        .comment {
+            display: flex;
+            margin-top: 16px;
+        }
+        
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        @media (min-width: 768px) {
+            .comment-avatar {
+                width: 36px;
+                height: 36px;
+            }
+        }
+        
+        .comment-avatar.teacher {
+            background-color: var(--teacher-color);
+        }
+        
+        .comment-avatar.admin {
+            background-color: var(--admin-color);
+        }
+        
+        .comment-avatar.user {
+            background-color: var(--user-color);
+        }
+        
+        .comment-content {
+            flex: 1;
+            background-color: var(--bg);
+            padding: 10px 12px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+        
+        .comment-header {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 4px;
+        }
+        
+        @media (min-width: 480px) {
+            .comment-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .comment-role {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            margin-left: 6px;
+            color: white;
+            white-space: nowrap;
+        }
+        
+        .comment-role.teacher {
+            background-color: var(--teacher-color);
+        }
+        
+        .comment-role.admin {
+            background-color: var(--admin-color);
+        }
+        
+        .comment-role.center {
+            background-color: var(--primary);
+        }
+        
+        .comment-role.user {
+            background-color: var(--user-color);
+        }
+        
+        .comment-date {
+            color: var(--text-light);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        
+        @media (min-width: 480px) {
+            .comment-date {
+                margin-top: 0;
+            }
+        }
+        
+        .comment-text {
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+        
+        .comment-actions {
+            display: flex;
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .comment-action {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        
+        .comment-action:hover {
+            text-decoration: underline;
+        }
+        
+        .comment-form {
+            display: flex;
+            margin-top: 16px;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        @media (min-width: 480px) {
+            .comment-form {
+                flex-direction: row;
+                gap: 0;
+            }
+        }
+        
+        .comment-input {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            outline: none;
+            resize: none;
+            min-height: 40px;
+        }
+        
+        .comment-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+            margin-top: 5px;
+        }
+        
+        @media (min-width: 480px) {
+            .comment-submit {
+                margin-top: 0;
+                margin-left: 8px;
+            }
+        }
+        
+        .comment-submit:hover {
+            background-color: var(--primary-light);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .admin-panel.active {
+            display: block;
+        }
+        
+        .admin-panel h3 {
+            margin-bottom: 16px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+        }
+        
+        .admin-panel h3 i {
+            margin-right: 8px;
+        }
+        
+        .admin-form input, .admin-form textarea, .admin-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .admin-form input:focus, .admin-form textarea:focus, .admin-form select:focus {
+            border-color: var(--primary);
+        }
+        
+        .admin-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .admin-form button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        
+        @media (min-width: 480px) {
+            .admin-form button {
+                width: auto;
+                margin-bottom: 0;
+            }
+        }
+        
+        .admin-form button:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .admin-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+        
+        .admin-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 12px;
+        }
+        
+        .admin-btn:hover {
+            color: var(--primary);
+        }
+        
+        .file-upload {
+            position: relative;
+            display: block;
+            margin-bottom: 12px;
+        }
+        
+        .file-upload input {
+            display: none;
+        }
+        
+        .file-upload-label {
+            display: inline-block;
+            padding: 10px 16px;
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        @media (min-width: 480px) {
+            .file-upload-label {
+                width: auto;
+                text-align: left;
+            }
+        }
+        
+        .file-upload-label:hover {
+            background-color: var(--hover);
+        }
+        
+        .file-name {
+            margin-left: 10px;
+            font-size: 14px;
+            color: var(--text-light);
+            display: block;
+            margin-top: 5px;
+        }
+        
+        @media (min-width: 480px) {
+            .file-name {
+                display: inline;
+                margin-top: 0;
+            }
+        }
+        
+        /* Teacher Management */
+        .teacher-management {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .teacher-management.active {
+            display: block;
+        }
+        
+        .teacher-list {
+            margin: 15px 0;
+        }
+        
+        .teacher-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .teacher-item:last-child {
+            border-bottom: none;
+        }
+        
+        .teacher-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .teacher-name {
+            font-weight: 600;
+        }
+        
+        .teacher-email {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .teacher-remove {
+            background: none;
+            border: none;
+            color: var(--error);
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+        
+        /* Logs Management */
+        .logs-management {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .logs-management.active {
+            display: block;
+        }
+        
+        .logs-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        @media (min-width: 480px) {
+            .logs-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+        
+        .logs-preview {
+            margin-top: 20px;
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .log-entry {
+            padding: 8px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            font-family: monospace;
+        }
+        
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+        
+        .log-timestamp {
+            color: var(--text-light);
+            font-weight: bold;
+        }
+        
+        .log-user {
+            color: var(--primary);
+        }
+        
+        .log-action {
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .log-details {
+            color: var(--text);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Utility Classes */
+        .hidden-mobile {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .hidden-mobile {
+                display: inline;
+            }
+            
+            .hidden-desktop {
+                display: none;
+            }
+        }
+        
+        .error-message {
+            color: var(--error);
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-palette"></i>
+                        <span class="hidden-mobile">ДТЦ Новости</span>
+                        <span class="hidden-desktop">ДТЦ</span>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                <div class="user-menu" id="user-menu">
+                    <div class="user-info" id="user-info">
+                        <div class="user-name" id="user-name">Гость</div>
+                        <div class="user-email" id="user-email"></div>
+                        <div class="user-role user" id="user-role">Не авторизован</div>
+                    </div>
+                    <div class="auth-buttons" id="auth-buttons">
+                        <a class="auth-btn login-btn" id="login-btn">Войти</a>
+                        <a class="auth-btn register-btn" id="register-btn">Регистрация</a>
+                    </div>
+                    <a href="https://t.me/dtc_news_bot" class="telegram-link" target="_blank">
+                        <i class="fab fa-telegram"></i>
+                        <span class="hidden-mobile">Наш бот</span>
+                        <span class="hidden-desktop">Бот</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="news-feed">
+            <!-- Панель администратора -->
+            <div class="admin-panel" id="admin-panel">
+                <h3><i class="fas fa-edit"></i> Новая запись</h3>
+                <form class="admin-form">
+                    <input type="text" placeholder="Заголовок новости" id="post-title">
+                    <textarea placeholder="Текст новости" id="post-text"></textarea>
+                    <input type="text" placeholder="Ссылка (необязательно)" id="post-link">
+                    
+                    <select id="post-role">
+                        <option value="center">Детский творческий центр</option>
+                        <option value="teacher">Учитель программирования</option>
+                        <option value="teacher-art">Учитель рисования</option>
+                        <option value="teacher-music">Учитель музыки</option>
+                        <option value="admin">Администратор</option>
+                    </select>
+                    
+                    <div class="file-upload">
+                        <input type="file" id="post-image" accept="image/*">
+                        <label for="post-image" class="file-upload-label">
+                            <i class="fas fa-upload"></i> Загрузить изображение
+                        </label>
+                        <span class="file-name" id="file-name">Файл не выбран</span>
+                    </div>
+                    
+                    <button type="button" id="publish-post">Опубликовать</button>
+                </form>
+            </div>
+            
+            <!-- Управление учителями -->
+            <div class="teacher-management" id="teacher-panel">
+                <h3><i class="fas fa-chalkboard-teacher"></i> Управление учителями</h3>
+                <div class="admin-form">
+                    <input type="text" placeholder="Имя учителя" id="teacher-first-name">
+                    <input type="text" placeholder="Фамилия учителя" id="teacher-last-name">
+                    <input type="email" placeholder="Email учителя" id="teacher-email">
+                    <input type="password" placeholder="Пароль" id="teacher-password">
+                    <select id="teacher-subject">
+                        <option value="teacher">Учитель программирования</option>
+                        <option value="teacher-art">Учитель рисования</option>
+                        <option value="teacher-music">Учитель музыки</option>
+                    </select>
+                    <button type="button" id="add-teacher" class="auth-btn add-teacher-btn">
+                        <i class="fas fa-plus"></i> Добавить учителя
+                    </button>
+                </div>
+                <div class="teacher-list" id="teacher-list">
+                    <!-- Список учителей будет здесь -->
+                </div>
+            </div>
+            
+            <!-- Управление логами -->
+            <div class="logs-management" id="logs-panel">
+                <h3><i class="fas fa-database"></i> Управление логами</h3>
+                <div class="logs-actions">
+                    <button class="auth-btn download-logs-btn" id="download-logs">
+                        <i class="fas fa-file-csv"></i> Скачать логи (CSV)
+                    </button>
+                    <button class="auth-btn login-btn" id="view-logs">
+                        <i class="fas fa-eye"></i> Просмотреть логи
+                    </button>
+                    <button class="auth-btn logout-btn" id="clear-logs">
+                        <i class="fas fa-trash"></i> Очистить логи
+                    </button>
+                </div>
+                <div class="logs-preview" id="logs-preview">
+                    <h4>Последние записи:</h4>
+                    <div id="logs-content"></div>
+                </div>
+            </div>
+            
+            <!-- Пример поста -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-avatar teacher">ИП</div>
+                    <div class="post-info">
+                        <div class="post-author">
+                            Иван Петров
+                            <span class="post-role teacher">Учитель программирования</span>
+                        </div>
+                        <div class="post-date">вчера в 16:45</div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="post-text">
+                        Дорогие ученики! Напоминаю, что в эту субботу состоится мастер-класс по созданию веб-сайтов. 
+                        Мы научимся создавать красивые и функциональные сайты с использованием HTML, CSS и JavaScript. 
+                        Приносите с собой ноутбуки и хорошее настроение!
+                    </div>
+                    
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Программирование" class="post-image">
+                </div>
+                <div class="post-stats">
+                    <span><i class="far fa-heart"></i> <span class="like-count">18</span></span>
+                    <span><i class="far fa-comment"></i> <span class="comment-count">7</span></span>
+                </div>
+                <div class="post-actions">
+                    <div class="post-action like-btn">
+                        <i class="far fa-heart"></i> Нравится
+                    </div>
+                    <div class="post-action comment-btn">
+                        <i class="far fa-comment"></i> Комментировать
+                    </div>
+                </div>
+                <div class="comments-section">
+                    <div class="comment">
+                        <div class="comment-avatar user">АС</div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <div class="comment-author">
+                                    Анна С.
+                                    <span class="comment-role user">Пользователь</span>
+                                </div>
+                                <div class="comment-date">вчера в 17:20</div>
+                            </div>
+                            <div class="comment-text">
+                                Иван, я записалась! Очень жду мастер-класс. Нужно ли установить какое-то специальное ПО заранее?
+                            </div>
+                            <div class="comment-actions">
+                                <span class="comment-action">Нравится</span>
+                                <span class="comment-action">Ответить</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comment-form">
+                        <input type="text" class="comment-input" placeholder="Напишите комментарий...">
+                        <button class="comment-submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно для авторизации -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="auth-modal-title">Вход в систему</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form class="auth-form" id="auth-form">
+                <div id="register-fields" style="display: none;">
+                    <input type="text" placeholder="Имя" id="register-first-name">
+                    <input type="text" placeholder="Фамилия" id="register-last-name">
+                </div>
+                <input type="email" placeholder="Email" id="auth-email" required>
+                <input type="password" placeholder="Пароль" id="auth-password" required>
+                <input type="password" placeholder="Повторите пароль" id="auth-password-confirm" style="display: none;">
+                <div class="error-message" id="password-error">Пароли не совпадают</div>
+                <button type="submit" class="auth-submit" id="auth-submit">Войти</button>
+            </form>
+            <div class="auth-switch">
+                <span id="auth-switch-text">Нет аккаунта?</span>
+                <a id="auth-switch-link">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Детский творческий центр &copy; 2023. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Система логирования
+        class Logger {
+            constructor() {
+                this.storageKey = 'dtc_activity_logs';
+                this.init();
+            }
+            
+            init() {
+                if (!localStorage.getItem(this.storageKey)) {
+                    localStorage.setItem(this.storageKey, JSON.stringify([]));
+                }
+            }
+            
+            log(action, details = '', userEmail = '', userRole = '') {
+                const logs = this.getLogs();
+                const logEntry = {
+                    id: Date.now() + Math.random().toString(36).substr(2, 9),
+                    timestamp: new Date().toISOString(),
+                    userEmail: userEmail || (currentUser ? currentUser.email : 'guest'),
+                    userRole: userRole || (currentUser ? currentUser.role : 'guest'),
+                    action: action,
+                    details: details,
+                    ip: 'browser'
+                };
+                
+                logs.unshift(logEntry);
+                if (logs.length > 1000) logs.splice(1000);
+                
+                localStorage.setItem(this.storageKey, JSON.stringify(logs));
+                console.log('📝 Logged:', logEntry);
+                
+                return logEntry;
+            }
+            
+            getLogs(limit = null) {
+                const logs = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+                return limit ? logs.slice(0, limit) : logs;
+            }
+            
+            exportToCSV() {
+                const logs = this.getLogs();
+                if (logs.length === 0) {
+                    alert('Нет данных для экспорта');
+                    return;
+                }
+                
+                const headers = ['ID', 'Timestamp', 'User Email', 'User Role', 'Action', 'Details', 'IP'];
+                let csvContent = headers.join(',') + '\n';
+                
+                logs.forEach(log => {
+                    const row = [
+                        log.id,
+                        `"${log.timestamp}"`,
+                        `"${log.userEmail}"`,
+                        `"${log.userRole}"`,
+                        `"${log.action}"`,
+                        `"${log.details.replace(/"/g, '""')}"`,
+                        `"${log.ip}"`
+                    ];
+                    csvContent += row.join(',') + '\n';
+                });
+                
+                this.downloadFile(csvContent, `dtc_logs_${new Date().toISOString().split('T')[0]}.csv`, 'text/csv');
+                this.log('EXPORT_LOGS', `Экспортировано ${logs.length} записей`);
+            }
+            
+            clearLogs() {
+                if (confirm('Вы уверены, что хотите очистить все логи? Это действие нельзя отменить.')) {
+                    localStorage.setItem(this.storageKey, JSON.stringify([]));
+                    this.log('CLEAR_LOGS', 'Все логи очищены');
+                    alert('Логи успешно очищены');
+                }
+            }
+            
+            downloadFile(content, filename, contentType) {
+                const blob = new Blob([content], { type: contentType });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+            
+            displayLogs(container, limit = 20) {
+                const logs = this.getLogs(limit);
+                let html = '';
+                
+                if (logs.length === 0) {
+                    html = '<p>Нет данных для отображения</p>';
+                } else {
+                    logs.forEach(log => {
+                        const time = new Date(log.timestamp).toLocaleString('ru-RU');
+                        html += `
+                            <div class="log-entry">
+                                <span class="log-timestamp">[${time}]</span>
+                                <span class="log-user">${log.userEmail} (${log.userRole})</span>
+                                <span class="log-action">${log.action}</span>
+                                <span class="log-details">- ${log.details}</span>
+                            </div>
+                        `;
+                    });
+                }
+                
+                container.innerHTML = html;
+            }
+        }
+
+        // Инициализация логгера
+        const logger = new Logger();
+
+        // Система пользователей
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('dtc_users')) || [];
+        let teachers = JSON.parse(localStorage.getItem('dtc_teachers')) || [];
+        
+        // Специальный администратор
+        const specialAdmin = {
+            email: 'kamilkarimich@gmail.com',
+            password: 'admin123',
+            firstName: 'Камиль',
+            lastName: 'Каримович',
+            role: 'admin'
+        };
+
+        // Функция для логирования действий
+        function logAction(action, details = '') {
+            return logger.log(action, details);
+        }
+
+        // Инициализация интерфейса
+        function initUI() {
+            updateUserUI();
+            updateTeacherList();
+            
+            // Показываем панели в зависимости от роли
+            if (currentUser) {
+                if (currentUser.role === 'admin' || currentUser.role === 'teacher') {
+                    document.getElementById('admin-panel').classList.add('active');
+                }
+                if (currentUser.role === 'admin') {
+                    document.getElementById('teacher-panel').classList.add('active');
+                    document.getElementById('logs-panel').classList.add('active');
+                }
+            }
+        }
+
+        function updateUserUI() {
+            const userName = document.getElementById('user-name');
+            const userEmail = document.getElementById('user-email');
+            const userRole = document.getElementById('user-role');
+            const authButtons = document.getElementById('auth-buttons');
+            
+            if (currentUser) {
+                userName.textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+                userEmail.textContent = currentUser.email;
+                
+                if (currentUser.role === 'admin') {
+                    userRole.textContent = 'Администратор';
+                    userRole.className = 'user-role admin';
+                } else if (currentUser.role === 'teacher') {
+                    userRole.textContent = 'Учитель';
+                    userRole.className = 'user-role teacher';
+                } else {
+                    userRole.textContent = 'Пользователь';
+                    userRole.className = 'user-role user';
+                }
+                
+                authButtons.innerHTML = `<a class="auth-btn logout-btn" id="logout-btn">Выйти</a>`;
+                document.getElementById('logout-btn').addEventListener('click', logout);
+            } else {
+                userName.textContent = 'Гость';
+                userEmail.textContent = '';
+                userRole.textContent = 'Не авторизован';
+                userRole.className = 'user-role user';
+                authButtons.innerHTML = `
+                    <a class="auth-btn login-btn" id="login-btn">Войти</a>
+                    <a class="auth-btn register-btn" id="register-btn">Регистрация</a>
+                `;
+                document.getElementById('login-btn').addEventListener('click', showLoginModal);
+                document.getElementById('register-btn').addEventListener('click', showRegisterModal);
+            }
+        }
+
+        function updateTeacherList() {
+            const teacherList = document.getElementById('teacher-list');
+            let html = '';
+            
+            teachers.forEach(teacher => {
+                html += `
+                    <div class="teacher-item">
+                        <div class="teacher-info">
+                            <div class="teacher-name">${teacher.firstName} ${teacher.lastName}</div>
+                            <div class="teacher-email">${teacher.email} (${getSubjectName(teacher.role)})</div>
+                        </div>
+                        <button class="teacher-remove" data-email="${teacher.email}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            teacherList.innerHTML = html || '<p>Нет добавленных учителей</p>';
+            
+            // Добавляем обработчики для кнопок удаления
+            document.querySelectorAll('.teacher-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const email = this.getAttribute('data-email');
+                    removeTeacher(email);
+                });
+            });
+        }
+
+        function getSubjectName(role) {
+            switch(role) {
+                case 'teacher': return 'Программирование';
+                case 'teacher-art': return 'Рисование';
+                case 'teacher-music': return 'Музыка';
+                default: return 'Учитель';
+            }
+        }
+
+        // Функции авторизации
+        function showLoginModal() {
+            document.getElementById('auth-modal-title').textContent = 'Вход в систему';
+            document.getElementById('auth-submit').textContent = 'Войти';
+            document.getElementById('auth-switch-text').textContent = 'Нет аккаунта?';
+            document.getElementById('auth-switch-link').textContent = 'Зарегистрироваться';
+            document.getElementById('register-fields').style.display = 'none';
+            document.getElementById('auth-password-confirm').style.display = 'none';
+            document.getElementById('password-error').style.display = 'none';
+            document.getElementById('auth-modal').classList.add('active');
+            
+            // Очищаем форму
+            document.getElementById('auth-email').value = '';
+            document.getElementById('auth-password').value = '';
+        }
+
+        function showRegisterModal() {
+            document.getElementById('auth-modal-title').textContent = 'Регистрация';
+            document.getElementById('auth-submit').textContent = 'Зарегистрироваться';
+            document.getElementById('auth-switch-text').textContent = 'Уже есть аккаунт?';
+            document.getElementById('auth-switch-link').textContent = 'Войти';
+            document.getElementById('register-fields').style.display = 'block';
+            document.getElementById('auth-password-confirm').style.display = 'block';
+            document.getElementById('auth-modal').classList.add('active');
+            
+            // Очищаем форму
+            document.getElementById('register-first-name').value = '';
+            document.getElementById('register-last-name').value = '';
+            document.getElementById('auth-email').value = '';
+            document.getElementById('auth-password').value = '';
+            document.getElementById('auth-password-confirm').value = '';
+        }
+
+        function login(email, password) {
+            // Проверяем специального администратора
+            if (email === specialAdmin.email && password === specialAdmin.password) {
+                currentUser = { 
+                    email: specialAdmin.email,
+                    firstName: specialAdmin.firstName,
+                    lastName: specialAdmin.lastName,
+                    role: specialAdmin.role
+                };
+                localStorage.setItem('dtc_current_user', JSON.stringify(currentUser));
+                updateUserUI();
+                document.getElementById('auth-modal').classList.remove('active');
+                
+                logAction('LOGIN_SUCCESS', `Успешный вход администратора ${email}`);
+                initUI();
+                
+                return true;
+            }
+            
+            // Проверяем учителей
+            let user = teachers.find(u => u.email === email && u.password === password);
+            
+            // Если не учитель, проверяем обычных пользователей
+            if (!user) {
+                user = users.find(u => u.email === email && u.password === password);
+            }
+            
+            if (user) {
+                currentUser = { 
+                    email: user.email,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
+                    role: user.role || 'user'
+                };
+                localStorage.setItem('dtc_current_user', JSON.stringify(currentUser));
+                updateUserUI();
+                document.getElementById('auth-modal').classList.remove('active');
+                
+                logAction('LOGIN_SUCCESS', `Успешный вход пользователя ${email}`);
+                initUI();
+                
+                return true;
+            } else {
+                logAction('LOGIN_FAILED', `Неудачная попытка входа для ${email}`);
+                alert('Неверный email или пароль');
+                return false;
+            }
+        }
+
+        function register(firstName, lastName, email, password, confirmPassword) {
+            if (password !== confirmPassword) {
+                document.getElementById('password-error').style.display = 'block';
+                return false;
+            }
+            
+            // Проверяем, не зарегистрирован ли уже пользователь
+            if (users.find(u => u.email === email) || teachers.find(u => u.email === email) || email === specialAdmin.email) {
+                alert('Пользователь с таким email уже зарегистрирован');
+                return false;
+            }
+            
+            // Добавляем нового пользователя
+            users.push({ 
+                email, 
+                password, 
+                firstName,
+                lastName,
+                role: 'user'
+            });
+            localStorage.setItem('dtc_users', JSON.stringify(users));
+            
+            // Логируем регистрацию
+            logAction('REGISTER', `Новый пользователь зарегистрирован: ${firstName} ${lastName} (${email})`);
+            
+            // Автоматически входим после регистрации
+            currentUser = { 
+                email: email,
+                firstName: firstName,
+                lastName: lastName,
+                role: 'user'
+            };
+            localStorage.setItem('dtc_current_user', JSON.stringify(currentUser));
+            
+            updateUserUI();
+            document.getElementById('auth-modal').classList.remove('active');
+            initUI();
+            
+            alert(`Добро пожаловать, ${firstName} ${lastName}!`);
+            return true;
+        }
+
+        function addTeacher(firstName, lastName, email, password, subject) {
+            // Проверяем, не зарегистрирован ли уже учитель
+            if (teachers.find(t => t.email === email) || users.find(u => u.email === email) || email === specialAdmin.email) {
+                alert('Пользователь с таким email уже зарегистрирован');
+                return false;
+            }
+            
+            // Добавляем нового учителя
+            teachers.push({ 
+                email, 
+                password, 
+                firstName,
+                lastName,
+                role: subject
+            });
+            localStorage.setItem('dtc_teachers', JSON.stringify(teachers));
+            
+            // Логируем добавление учителя
+            logAction('ADD_TEACHER', `Добавлен новый учитель: ${firstName} ${lastName} (${email})`);
+            
+            updateTeacherList();
+            
+            // Очищаем форму
+            document.getElementById('teacher-first-name').value = '';
+            document.getElementById('teacher-last-name').value = '';
+            document.getElementById('teacher-email').value = '';
+            document.getElementById('teacher-password').value = '';
+            
+            alert(`Учитель ${firstName} ${lastName} успешно добавлен!`);
+            return true;
+        }
+
+        function removeTeacher(email) {
+            if (confirm('Вы уверены, что хотите удалить этого учителя?')) {
+                teachers = teachers.filter(t => t.email !== email);
+                localStorage.setItem('dtc_teachers', JSON.stringify(teachers));
+                
+                logAction('REMOVE_TEACHER', `Удален учитель: ${email}`);
+                updateTeacherList();
+                
+                alert('Учитель успешно удален!');
+            }
+        }
+
+        function logout() {
+            logAction('LOGOUT', `Пользователь ${currentUser.email} вышел из системы`);
+            currentUser = null;
+            localStorage.removeItem('dtc_current_user');
+            updateUserUI();
+            
+            // Скрываем все панели
+            document.getElementById('admin-panel').classList.remove('active');
+            document.getElementById('teacher-panel').classList.remove('active');
+            document.getElementById('logs-panel').classList.remove('active');
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Проверяем, есть ли сохраненный пользователь
+            const savedUser = localStorage.getItem('dtc_current_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+            }
+            
+            initUI();
+            
+            // Логируем загрузку страницы
+            logAction('PAGE_LOAD', 'Пользователь загрузил страницу');
+            
+            // Мобильное меню
+            document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+                document.getElementById('user-menu').classList.toggle('active');
+            });
+            
+            // Обработчики для модального окна авторизации
+            document.getElementById('auth-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('auth-email').value;
+                const password = document.getElementById('auth-password').value;
+                
+                if (document.getElementById('auth-submit').textContent === 'Войти') {
+                    login(email, password);
+                } else {
+                    const firstName = document.getElementById('register-first-name').value;
+                    const lastName = document.getElementById('register-last-name').value;
+                    const confirmPassword = document.getElementById('auth-password-confirm').value;
+                    
+                    if (!firstName || !lastName) {
+                        alert('Пожалуйста, заполните имя и фамилию');
+                        return;
+                    }
+                    
+                    register(firstName, lastName, email, password, confirmPassword);
+                }
+            });
+
+            document.getElementById('auth-switch-link').addEventListener('click', function() {
+                if (document.getElementById('auth-submit').textContent === 'Войти') {
+                    showRegisterModal();
+                } else {
+                    showLoginModal();
+                }
+            });
+
+            document.querySelector('.modal-close').addEventListener('click', function() {
+                document.getElementById('auth-modal').classList.remove('active');
+            });
+
+            window.addEventListener('click', function(e) {
+                if (e.target === document.getElementById('auth-modal')) {
+                    document.getElementById('auth-modal').classList.remove('active');
+                }
+            });
+            
+            // Обработчики для кнопок логов
+            document.getElementById('download-logs').addEventListener('click', () => logger.exportToCSV());
+            document.getElementById('view-logs').addEventListener('click', () => {
+                const preview = document.getElementById('logs-preview');
+                const content = document.getElementById('logs-content');
+                logger.displayLogs(content, 20);
+                preview.style.display = 'block';
+            });
+            document.getElementById('clear-logs').addEventListener('click', () => logger.clearLogs());
+            
+            // Обработчик для добавления учителя
+            document.getElementById('add-teacher').addEventListener('click', function() {
+                const firstName = document.getElementById('teacher-first-name').value;
+                const lastName = document.getElementById('teacher-last-name').value;
+                const email = document.getElementById('teacher-email').value;
+                const password = document.getElementById('teacher-password').value;
+                const subject = document.getElementById('teacher-subject').value;
+                
+                if (!firstName || !lastName || !email || !password) {
+                    alert('Пожалуйста, заполните все поля');
+                    return;
+                }
+                
+                addTeacher(firstName, lastName, email, password, subject);
+            });
+            
+            // Функционал лайков с логированием
+            document.querySelectorAll('.like-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const postStats = this.closest('.post').querySelector('.post-stats');
+                    const likeCount = postStats.querySelector('.like-count');
+                    const currentCount = parseInt(likeCount.textContent);
+                    
+                    if (this.classList.contains('liked')) {
+                        likeCount.textContent = currentCount - 1;
+                        this.classList.remove('liked');
+                        this.querySelector('i').className = 'far fa-heart';
+                        logAction('UNLIKE', 'Пользователь убрал лайк');
+                    } else {
+                        likeCount.textContent = currentCount + 1;
+                        this.classList.add('liked');
+                        this.querySelector('i').className = 'fas fa-heart';
+                        logAction('LIKE', 'Пользователь поставил лайк');
+                    }
+                });
+            });
+            
+            // Функционал комментариев
+            document.querySelectorAll('.comment-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const commentsSection = this.closest('.post').querySelector('.comments-section');
+                    commentsSection.classList.toggle('active');
+                    logAction('TOGGLE_COMMENTS', 'Открытие/закрытие комментариев');
+                });
+            });
+            
+            // Отправка комментариев
+            document.querySelectorAll('.comment-submit').forEach(button => {
+                button.addEventListener('click', function() {
+                    const commentInput = this.previousElementSibling;
+                    const commentText = commentInput.value.trim();
+                    
+                    if (commentText !== '') {
+                        if (!currentUser) {
+                            alert('Для комментирования необходимо войти в систему');
+                            return;
+                        }
+                        
+                        logAction('ADD_COMMENT', `Добавлен комментарий: ${commentText}`);
+                        commentInput.value = '';
+                        alert('Комментарий добавлен!');
+                    }
+                });
+            });
+            
+            // Публикация поста
+            document.getElementById('publish-post').addEventListener('click', function() {
+                if (!currentUser) {
+                    alert('Для публикации поста необходимо войти в систему');
+                    return;
+                }
+                
+                if (currentUser.role !== 'admin' && currentUser.role !== 'teacher') {
+                    alert('Только администраторы и учителя могут публиковать посты');
+                    return;
+                }
+                
+                const title = document.getElementById('post-title').value;
+                const text = document.getElementById('post-text').value;
+                
+                if (!title || !text) {
+                    alert('Заполните заголовок и текст новости');
+                    return;
+                }
+                
+                logAction('PUBLISH_POST', `Опубликован пост: "${title}"`);
+                alert('Пост опубликован!');
+                
+                // Очищаем форму
+                document.getElementById('post-title').value = '';
+                document.getElementById('post-text').value = '';
+                document.getElementById('post-link').value = '';
+            });
+        });
+    </script>
+</body>
+</html>
